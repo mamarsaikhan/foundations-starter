@@ -2,7 +2,7 @@
 
 **Topic:** Strings
 
-**Format:** pairs
+**Format:** Pairs
 
 ## Learning Goals
 
