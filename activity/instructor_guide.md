@@ -13,8 +13,8 @@ By the end of the activity, students will be able to:
 
 ## Targeting Misconceptions
 
-1. **Counting positions from 1**, or confusing an index (a number) with the character at the index.
-2. **Thinking a string being built in a loop resets each iteration, or changes when nothing is added.**
+1. Counting positions from 1, or confusing an index (a number) with the character at the index.
+2. Thinking a string being built in a loop resets each iteration, or changes when nothing is added.
 
 ## Materials
 
