@@ -58,3 +58,12 @@ ___________________________________________________
 
 2. Why does `new` start as `""` (the empty string)? What would happen if we deleted that line?
 ___________________________________________________
+
+## Step 4: Apply It
+
+Change the first line of `main` to `phrase = "hi there"`.
+**Before running the code**, predict what the program will print:
+___________________________________________________
+
+Now run it. Was your prediction right? What does the program do to any phrase you give it?
+___________________________________________________

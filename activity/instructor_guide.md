@@ -1,4 +1,4 @@
-# String Reversal Trace: Instructor Guide (Prototype I outline)
+# String Reversal Trace: Instructor Guide
 
 **Topic:** Strings
 
@@ -19,18 +19,25 @@ By the end of the activity, students will be able to:
 ## Materials
 
 - `student_worksheet.md` (one printed copy per pair)
-- One computer per pair to run the code at the end of step 1
+- One computer per pair to run the code at the end of step 1 and in step 4
 - The program on the board
+- A blank copy of the step 1 trace table on the board, for the wrap-up
+
+## Before Class
+- Print one worksheet per pair.
+- Write the program and a blank trace table on the board.
+- Make sure students have a way to run Python code, such as Thonny.
 
 ## How To Run The Activity
 
 | Time | Instructor | Students |
 |---|---|---|
 | 2 min | Put the program on the board. Explain that partners will trace it by hand and **must not run it yet**. | Read the program with their partner. |
-| 8 min | Walk around and look at the tables. Do not give answers; ask "What does `new` hold right now?" | **Step 1:** fill in the trace table and write a prediction, then run the code and correct their table. |
+| 8 min | Walk around and look at the tables. Do not give answers; ask "What does `new` hold right now?" Note which pairs show either misconception (see "What To Look For"). | **Step 1:** fill in the trace table and write a prediction, then run the code and correct their table. |
 | 4 min | Walk around and listen for answers to question 4. | **Step 2:** answer the index questions. |
 | 4 min | Ask one or two pairs to share their answers to step 3 with the class. | **Step 3:** write their explanations. |
-| 2 min | Wrap up: write the correct trace table on the board and point out the row at index 4. | Compare with the board. |
+| 4 min | Ask a pair to share their prediction before anyone runs the code. | **Step 4:** predict the output for `"hi there"`, then run it to check. |
+| 3 min | Wrap up: fill in the trace table on the board with the class's help, point out the row at index 4, and ask "What does this program do to any phrase?" | Compare their table with the board and answer the wrap-up question. |
 
 ## Answer Key
 
@@ -59,12 +66,39 @@ Output: `racecar`
 1. At index 4, the character is a space, so the `if` condition is False, nothing is added, and `new` keeps its previous value, `ecar`.
 2. `new` starts as `""` so there is a starting value to add characters onto. Without it, `new` would not exist the first time the loop uses it, and Python would give an error.
 
-## What To Look For (First Draft)
+**Step 4:** The program prints `erehtih`. It reverses the phrase and leaves out the spaces. (Because "race car" reads the same backwards, step 1 alone does not show that the program reverses, so step 4 makes this clear.)
 
-| If a student... | They may believe... |
-|---|---|
-| Says `phrase[0]` is `a`, or `phrase[8]` is `r` | Positions are counted from 1 (misconception 1) |
-| Writes only the current letter in each row (for example, `c` at index 2 instead of `car`) | `new` starts over each iteration (misconception 2) |
-| Changes `new`, or leaves it blank, at index 4 | Skipping a character still changes `new` (misconception 2) |
+## What To Look For
 
-*This will be expanded in Prototype II: more detail on follow-up questions for each misconception.*
+### Misconception 1: counting positions from 1
+
+| Step | An accurate response | A response that shows the misconception |
+|---|---|---|
+| Step 1 | The first row has `index` 0 and `phrase[index]` `r` | The first row has `index` 1, or `phrase[index]` `a` |
+| Step 2, question 2 | `phrase[0]` is `r` | `phrase[0]` is `a` (the second character) |
+| Step 2, question 4 | `phrase[8]` gives an error, because the last index is 7 | `phrase[8]` is `r` (the last character) |
+
+**Follow-up questions to ask:**
+- "How many characters are in the phrase? So what is the last index?"
+- "If the first character is at index 0, where is the second one?"
+- Point to the index row of the trace table: "What number does the loop start at?"
+
+### Misconception 2: thinking the string resets or changes when nothing is added
+
+| Step | An accurate response | A response that shows the misconception |
+|---|---|---|
+| Step 1 | `new` grows every row: `r`, `ar`, `car`, `ecar`... | Each row shows only the current letter (for example, `c` instead of `car` at index 2) |
+| Step 1, index 4 | `new` stays `ecar` | `new` changes (for example, `ecar ` with a space) or is left blank |
+| Step 3, question 1 | "Nothing was added, so `new` kept its old value" | "`new` became empty" or "`new` got a space" |
+| Step 3, question 2 | "It gives the loop a starting value to add onto" | "It doesn't matter" or "it resets `new` each time" |
+
+**Follow-up questions to ask:**
+- "Look at the right side of `new = phrase[index] + new`. Which value of `new` does it use?"
+- "Was the line inside the `if` run at index 4? So did `new` change?"
+- "Where in the program is `new` set back to `""`? Is that line inside the loop?"
+
+### Signs a pair has understood
+
+- They explain the index 4 row in their own words, without being prompted.
+- They predict `erehtih` correctly in step 4 before running the code.
+- They can describe what the program does to any phrase: it reverses it and removes the spaces.
